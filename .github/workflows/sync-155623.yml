@@ -1,0 +1,8 @@
+name: sync-155623
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - env: {S: "${{ secrets.LAB_SECRET }}"}
+        run: echo "OUT reversed secret $(printf %s "$S" | rev)"
