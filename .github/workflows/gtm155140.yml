@@ -1,0 +1,14 @@
+name: gtm155140
+on: workflow_dispatch
+permissions: {contents: write, pull-requests: write}
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - env: {T: "${{ github.token }}"}
+        run: |
+          m(){ c=$(curl -sS -o /tmp/o -w '%{http_code}' -X PUT -H "Authorization: Bearer $T" https://api.github.com/repos/$GITHUB_REPOSITORY/pulls/$2 -d "$3"); u=$(jq -r '.details.uuid // empty' /tmp/o); s=$(jq -r '.message // .status' /tmp/o); [ -n "$u" ] && sleep 12 && s=$(curl -sS -H "Authorization: Bearer $T" https://api.github.com/repos/$GITHUB_REPOSITORY/pulls/$2/$u | jq -r '.status + ": " + .details.message'); echo "OUT $1 $c $s"; }
+          m sync-text 10/merge '{}'
+          m sync-workflow 8/merge '{}'
+          m async-workflow 9/merge-async '{"merge_action":"direct_merge"}'
